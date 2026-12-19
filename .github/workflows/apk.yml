@@ -21,7 +21,6 @@ jobs:
           gradle-version: '8.9'
       - name: Preparar aplicativo
         run: |
-          sdkmanager "platforms;android-35" "build-tools;35.0.0"
           mkdir -p app/src/main/java/br/com/tecg/helio app/src/main/assets
           cp index.html app/src/main/assets/index.html
           cat > settings.gradle <<'EOF'
