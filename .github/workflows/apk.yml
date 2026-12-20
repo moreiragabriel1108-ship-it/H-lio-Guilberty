@@ -50,13 +50,14 @@ jobs:
               applicationId 'br.com.tecg.helio'
               minSdk 23
               targetSdk 34
-              versionCode 3
-              versionName '1.2'
+              versionCode 4
+              versionName '1.3'
             }
           }
           EOF
           cat > app/src/main/AndroidManifest.xml <<'EOF'
           <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+            <uses-permission android:name="android.permission.INTERNET"/>
             <application android:label="Hélio Guilberty" android:icon="@drawable/ic_launcher" android:theme="@android:style/Theme.Material.Light.NoActionBar" android:allowBackup="false">
               <activity android:name=".MainActivity" android:exported="true">
                 <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
@@ -68,19 +69,39 @@ jobs:
           package br.com.tecg.helio;
           import android.app.Activity;
           import android.os.Bundle;
+          import android.content.Intent;
+          import android.net.Uri;
           import android.webkit.WebView;
-          import android.view.View;
+          import android.webkit.WebViewClient;
+          import android.webkit.WebResourceRequest;
+          import android.widget.Toast;
           public class MainActivity extends Activity {
             private WebView web;
+            private boolean openExternal(String address) {
+              if (address.startsWith("https://wa.me/") || address.startsWith("https://api.whatsapp.com/") || address.startsWith("whatsapp://") || address.startsWith("tel:") || address.startsWith("mailto:")) {
+                try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(address))); }
+                catch (Exception ex) { Toast.makeText(this, "Não foi possível abrir o WhatsApp. Instale ou atualize o aplicativo.", Toast.LENGTH_LONG).show(); }
+                return true;
+              }
+              return false;
+            }
             @Override public void onCreate(Bundle state) {
               super.onCreate(state);
               getWindow().setStatusBarColor(0xff542c40);
               getWindow().setNavigationBarColor(0xff542c40);
               web = new WebView(this);
               web.getSettings().setJavaScriptEnabled(true);
-              web.getSettings().setAllowFileAccess(false);
-              web.getSettings().setAllowContentAccess(false);
-              web.setWebViewClient(new android.webkit.WebViewClient());
+              web.getSettings().setDomStorageEnabled(true);
+              web.getSettings().setAllowFileAccess(true);
+              web.getSettings().setAllowContentAccess(true);
+              web.setWebViewClient(new WebViewClient() {
+                @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+                  return openExternal(request.getUrl().toString());
+                }
+                @Override public boolean shouldOverrideUrlLoading(WebView view, String address) {
+                  return openExternal(address);
+                }
+              });
               setContentView(web);
               web.loadUrl("file:///android_asset/index.html");
             }
