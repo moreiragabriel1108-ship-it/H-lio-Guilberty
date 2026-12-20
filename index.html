@@ -42,12 +42,20 @@ nav a{transition:color .2s}nav a:hover{color:var(--rose)}
 /* Imagem local: funciona sem depender de sites externos. */
 .hero-photo:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(45,23,35,.12),transparent 35%)}
 @media(max-width:760px){.hero-photo{min-height:0;height:clamp(260px,85vw,440px);background-position:center 35%}.hero{min-height:0}.copy{padding:32px 7% 24px}}
+
+.hero-photo{background:radial-gradient(ellipse at center,#f9edef 0%,#ead7dd 75%,#e4cbd3 100%)!important;display:grid;place-items:center;overflow:hidden}
+.hero-photo:after{display:none}
+.hero-mark{display:flex;flex-direction:column;align-items:center;text-align:center;gap:9px;color:#542c40}
+.hero-mark img{width:clamp(120px,24vw,245px);height:auto;filter:drop-shadow(0 10px 18px #542c4030)}
+.hero-mark strong{font:400 clamp(25px,4vw,45px) Georgia,serif}
+.hero-mark small{font:700 11px Arial;letter-spacing:4px}
+.gallery .look img{image-rendering:auto;filter:contrast(1.035) saturate(1.04)}
 </style>
 </head>
 <body>
 <header><a class="brand" href="#inicio"><img src="logo.svg" alt="Logo HG"><span>Hélio Guilberty<small>BELEZA & CUIDADO</small></span></a><nav><a href="#servicos">Serviços</a><a href="#inspiracoes">Inspirações</a><a href="#produtos">Produtos</a><a href="#cuidados">Cuidados</a><a href="#duvidas">Dúvidas</a><a class="btn" href="#agendar">Agendar</a></nav></header>
 <main>
-<section class="hero" id="inicio"><div class="copy"><div class="eyebrow">Seu cabelo, sua identidade</div><h1>Um novo visual. Uma nova versão de você.</h1><p>Realce sua beleza com cuidado, estilo e aquele resultado que dá vontade de se olhar no espelho de novo.</p><a class="btn" href="#agendar">Escolher meu atendimento</a></div><div class="hero-photo" role="img" aria-label="Inspiração de cabelo longo com mechas loiras"></div></section>
+<section class="hero" id="inicio"><div class="copy"><div class="eyebrow">Seu cabelo, sua identidade</div><h1>Um novo visual. Uma nova versão de você.</h1><p>Realce sua beleza com cuidado, estilo e aquele resultado que dá vontade de se olhar no espelho de novo.</p><a class="btn" href="#agendar">Escolher meu atendimento</a></div><div class="hero-photo" role="img" aria-label="Marca Hélio Guilberty"><div class="hero-mark"><img src="logo.svg" alt="Logo HG"><strong>Hélio Guilberty</strong><small>BELEZA &amp; CUIDADO</small></div></div></section>
 <section class="section" id="servicos"><div class="eyebrow">Cuidados profissionais</div><h2>O que vamos fazer hoje?</h2><p class="intro">Escolha o serviço que combina com você. No agendamento também dá para selecionar mais de um procedimento.</p><div class="cards">
 <article class="service"><div class="symbol">✂</div><h3>Corte feminino</h3><p>Do clássico às camadas modernas, com acabamento pensado para seu estilo.</p></article>
 <article class="service"><div class="symbol">✦</div><h3>Coloração</h3><p>Renove a cor ou escolha um tom novo para transformar o visual.</p></article>
