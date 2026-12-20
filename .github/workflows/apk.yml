@@ -30,6 +30,7 @@ jobs:
             <path android:fillColor="#120D10" android:pathData="M0,0h512v512h-512z"/>
             <path android:fillColor="#D9A6B0" android:pathData="M222,112h-54v288h54V278h122v122h54V112h-54v119H222z"/>
             <path android:fillColor="#00000000" android:strokeColor="#F0C5CD" android:strokeWidth="10" android:strokeLineCap="round" android:pathData="M355,177c-24,-35 -56,-53 -99,-53 -79,0 -136,59 -136,135s57,135 136,135c55,0 99,-28 122,-75l-43,-22c-16,29 -42,47 -79,47 -48,0 -82,-35 -82,-85s34,-85 82,-85c25,0 47,9 63,28"/>
+            <path android:fillColor="#F0C5CD" android:pathData="M260,250h115v35h-115z"/>
           </vector>
           EOF
           cat > settings.gradle <<'EOF'
@@ -47,8 +48,8 @@ jobs:
               applicationId 'br.com.tecg.helio'
               minSdk 23
               targetSdk 34
-              versionCode 2
-              versionName '1.1'
+              versionCode 3
+              versionName '1.2'
             }
           }
           EOF
