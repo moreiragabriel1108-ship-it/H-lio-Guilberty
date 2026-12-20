@@ -4,6 +4,8 @@ on:
   push:
     paths:
       - index.html
+      - logo.svg
+      - 'galeria/**'
       - '.github/workflows/apk.yml'
 permissions:
   contents: read
