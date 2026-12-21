@@ -50,6 +50,21 @@ nav a{transition:color .2s}nav a:hover{color:var(--rose)}
 .hero-mark strong{font:400 clamp(25px,4vw,45px) Georgia,serif}
 .hero-mark small{font:700 11px Arial;letter-spacing:4px}
 .gallery .look img{image-rendering:auto;filter:contrast(1.08) saturate(1.09) brightness(1.015)}
+
+.idea-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px}
+.idea-card{position:relative;min-height:255px;padding:25px;border:1px solid #eadbdc;border-radius:20px;background:linear-gradient(145deg,#fff 0%,#f8edf0 100%);overflow:hidden;transition:transform .2s,box-shadow .2s}
+.idea-card:hover{transform:translateY(-4px);box-shadow:0 12px 28px #542c4012}
+.idea-number{position:absolute;right:20px;top:17px;color:#cbaab5;font:italic 15px Georgia,serif}
+.idea-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;background:#f1dfe5;color:#8b5269;font-size:25px;margin-bottom:18px}
+.idea-card h3{font-size:23px;color:var(--wine);margin-bottom:9px}
+.idea-card p{font-size:14px;line-height:1.65;color:var(--muted);min-height:68px}
+.idea-card a{display:inline-block;margin-top:5px;color:#8b5269;font-size:13px;font-weight:bold}
+.idea-feature{background:linear-gradient(145deg,#542c40,#7c4b60);border-color:#542c40}
+.idea-feature .idea-number{color:#d9b9c5}.idea-feature .idea-icon{background:#ffffff20;color:#fff}
+.idea-feature h3,.idea-feature a{color:#fff}.idea-feature p{color:#f0dfe5}
+@media(max-width:760px){.idea-grid{grid-template-columns:1fr 1fr;gap:10px}.idea-card{padding:18px;min-height:265px}.idea-card h3{font-size:19px}.idea-card p{font-size:13px;min-height:105px}}
+@media(max-width:420px){.idea-grid{grid-template-columns:1fr}.idea-card{min-height:0}.idea-card p{min-height:0}}
+
 </style>
 </head>
 <body>
@@ -64,14 +79,16 @@ nav a{transition:color .2s}nav a:hover{color:var(--rose)}
 <article class="service"><div class="symbol">〰</div><h3>Escova e finalização</h3><p>Fios alinhados, movimento e acabamento para qualquer ocasião.</p></article>
 <article class="service"><div class="symbol">✧</div><h3>Progressiva / alinhamento</h3><p>Opções para reduzir volume e facilitar a rotina dos cabelos.</p></article>
 </div><p class="note">Lista demonstrativa. Serviços e disponibilidade precisam ser confirmados pelo salão.</p></section>
-<section class="section" id="inspiracoes"><div class="eyebrow">Encontre seu próximo visual</div><h2>Inspire-se ✨</h2><p class="intro">Toque em uma foto para marcar o estilo que você gostou. São referências ilustrativas da internet, não trabalhos confirmados do salão.</p>
-<div class="gallery">
-<div class="look" data-look="Mechas loiras / balayage"><img loading="lazy" src="galeria/modelo-1.svg" alt="Cabelo longo com balayage loiro"><span>Mechas loiras e balayage</span></div>
-<div class="look" data-look="Balayage caramelo"><img loading="lazy" src="galeria/modelo-2.svg" alt="Cabelo com balayage caramelo"><span>Balayage caramelo</span></div>
-<div class="look" data-look="Luzes loiras"><img loading="lazy" src="galeria/modelo-3.svg" alt="Transformação com luzes loiras"><span>Luzes e iluminação</span></div>
-<div class="look" data-look="Cabelo castanho iluminado"><img loading="lazy" src="galeria/modelo-4.svg" alt="Cabelo castanho iluminado"><span>Castanho iluminado</span></div>
-<div class="look" data-look="Loiro bege"><img loading="lazy" src="galeria/modelo-5.svg" alt="Cabelo loiro bege com ondas"><span>Loiro bege</span></div>
-<div class="look" data-look="Corte em camadas"><img loading="lazy" src="galeria/modelo-6.svg" alt="Cabelos longos com ondas e camadas"><span>Ondas e camadas</span></div>
+<section class="section" id="inspiracoes">
+<div class="eyebrow">Seu próximo visual começa aqui</div><h2>Ideias para renovar ✨</h2>
+<p class="intro">Cada cabelo tem sua beleza. Conheça algumas possibilidades e conte no agendamento qual combina mais com você. O profissional pode adaptar a ideia ao seu tipo de fio e ao resultado que deseja.</p>
+<div class="idea-grid">
+<article class="idea-card"><span class="idea-number">01</span><div class="idea-icon">✂</div><h3>Corte e movimento</h3><p>Camadas, pontas renovadas ou um corte marcante para valorizar o formato do cabelo.</p><a href="#agendar">Conversar sobre corte →</a></article>
+<article class="idea-card"><span class="idea-number">02</span><div class="idea-icon">✦</div><h3>Mechas iluminadas</h3><p>Pontos de luz e contraste para trazer dimensão e luminosidade ao visual.</p><a href="#agendar">Conversar sobre mechas →</a></article>
+<article class="idea-card"><span class="idea-number">03</span><div class="idea-icon">◈</div><h3>Morena iluminada</h3><p>Tons quentes ou suaves que criam iluminação mantendo uma base castanha.</p><a href="#agendar">Quero um visual iluminado →</a></article>
+<article class="idea-card"><span class="idea-number">04</span><div class="idea-icon">❋</div><h3>Cor renovada</h3><p>Uma nova nuance, cobertura ou realce da cor atual, com escolha personalizada.</p><a href="#agendar">Conversar sobre cores →</a></article>
+<article class="idea-card"><span class="idea-number">05</span><div class="idea-icon">♡</div><h3>Hidratação e brilho</h3><p>Cuidados para melhorar maciez, toque e aparência dos fios no dia a dia.</p><a href="#agendar">Cuidar dos meus fios →</a></article>
+<article class="idea-card idea-feature"><span class="idea-number">06</span><div class="idea-icon">✧</div><h3>Um visual só seu</h3><p>Tem uma ideia diferente? Descreva o que deseja no formulário e converse com o salão.</p><a href="#agendar">Montar meu agendamento →</a></article>
 </div></section>
 <section class="section" id="sobre"><div class="about"><div class="eyebrow">Hélio Guilberty</div><h2>Seu momento, seu estilo.</h2><p class="intro">Um espaço para renovar o visual e reservar um tempo para você. Escolha o que deseja fazer e conte como imagina o resultado.</p></div></section>
 
@@ -89,7 +106,7 @@ nav a{transition:color .2s}nav a:hover{color:var(--rose)}
 <details><summary>Matizador pode ser usado todo dia?</summary><p>Não há uma frequência única. O uso excessivo pode alterar o tom ou ressecar a aparência dos fios. Siga o rótulo e a orientação profissional.</p></details>
 <details><summary>Qual a ordem básica dos produtos?</summary><p>Em geral: shampoo, máscara quando indicada, condicionador conforme a rotina e, após o banho, leave-in. Protetor térmico antes do calor; óleo ou sérum pode finalizar se for adequado ao fio.</p></details>
 <details><summary>O agendamento fica confirmado automaticamente?</summary><p>Não. O WhatsApp abre com seu pedido preenchido. O salão precisa responder confirmando disponibilidade e horário.</p></details></section>
-<section class="section" id="agendar"><div class="eyebrow">Vamos marcar?</div><h2>Monte seu agendamento</h2><p class="intro">Preencha as opções abaixo. Você pode escolher vários serviços e até uma inspiração de cabelo.</p>
+<section class="section" id="agendar"><div class="eyebrow">Vamos marcar?</div><h2>Monte seu agendamento</h2><p class="intro">Preencha as opções abaixo. Você pode escolher vários serviços e descrever o visual que deseja.</p>
 <form class="booking" id="form"><div class="fields">
 <div><label for="nome">Seu nome</label><input id="nome" required placeholder="Como podemos te chamar?"></div>
 <div><label for="telefone">WhatsApp</label><input id="telefone" type="tel" placeholder="(00) 00000-0000"></div>
@@ -101,14 +118,13 @@ nav a{transition:color .2s}nav a:hover{color:var(--rose)}
 <div><label for="quimica">Tem química ou coloração anterior?</label><select id="quimica"><option>Não</option><option>Sim, coloração</option><option>Sim, descoloração / luzes</option><option>Sim, progressiva / alisamento</option><option>Sim, mais de uma química</option><option>Não sei informar</option></select></div>
 <div class="full"><p class="note">Conte ao profissional se já usou henê, henna, relaxamento, alisante ou qualquer outra química. Essa informação é essencial para avaliar compatibilidade e segurança.</p></div>
 <div><label for="data">Melhor data</label><input type="date" id="data" required></div>
-<div class="full"><label for="inspiracao">Estilo de referência escolhido</label><input id="inspiracao" readonly placeholder="Toque em uma foto da galeria acima (opcional)"></div>
+<div class="full"><label for="inspiracao">Como gostaria que ficasse seu cabelo? (opcional)</label><textarea id="inspiracao" rows="2" placeholder="Descreva o corte, a cor ou o resultado que você imagina..."></textarea></div>
 <div class="full"><label for="obs">Mais detalhes (opcional)</label><textarea id="obs" rows="3" placeholder="Conte um pouco do que você gostaria de mudar..."></textarea></div>
 </div><button class="btn" type="submit">Enviar pedido pelo WhatsApp</button><p class="note">O WhatsApp será aberto com sua mensagem preenchida. Confira os dados e toque em Enviar para falar com o salão. O horário só será confirmado pelo salão.</p><div id="result" role="status"></div></form></section>
 </main>
 <footer><div class="brand"><img src="logo.svg" alt="Logo HG"><span>Hélio Guilberty<small>BELEZA & CUIDADO</small></span></div><div class="credit"><small>CRIADO POR</small><a class="tec-logo" href="https://instagram.com/tecg.digital" target="_blank" rel="noopener" aria-label="Instagram TEC G"><span class="tec-symbol">T</span><span>TEC G</span></a><a href="https://instagram.com/tecg.digital" target="_blank" rel="noopener">@tecg.digital</a></div></footer>
 <script>
-const looks=[...document.querySelectorAll('.look')];let selectedLook='';
-looks.forEach(card=>card.addEventListener('click',()=>{looks.forEach(x=>x.classList.remove('selected'));card.classList.add('selected');selectedLook=card.dataset.look;document.getElementById('inspiracao').value=selectedLook;document.getElementById('agendar').scrollIntoView({behavior:'smooth',block:'start'});}));
+const selectedLook='';
 
 const careMap={
 "Corte feminino":["Shampoo adequado ao couro cabeludo","Condicionador para desembaraçar comprimento e pontas","Leave-in leve se precisar de controle ou proteção"],
@@ -145,7 +161,7 @@ bookingForm.addEventListener('submit',function(e){
   const length=document.getElementById('comprimento').value;
   const hairState=document.getElementById('estado').value;
   const chemicalHistory=document.getElementById('quimica').value;
-  const inspiration=selectedLook||'Não escolhida';
+  const inspiration=document.getElementById('inspiracao').value.trim()||'Não informada';
   const details=document.getElementById('obs').value.trim()||'Nenhuma';
   const message=[
    'Olá! Gostaria de solicitar um agendamento no salão Hélio Guilberty.',
